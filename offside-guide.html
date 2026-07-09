@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>越位・終極圖解｜由BB班到博士班</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#10151a;
+  --panel:#1a222b;
+  --panel2:#141b22;
+  --ink:#e9edf0;
+  --muted:#9daab4;
+  --amber:#ffb020;
+  --amber-dim:rgba(255,176,32,.14);
+  --att:#4aa3ff;
+  --def:#ff6b6b;
+  --ok:#4cd08a;
+  --bad:#ff5d73;
+  --pitch:#2e7a4c;
+  --pitch2:#2a6f45;
+  --hair:rgba(255,255,255,.10);
+  --serif:"Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.9;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 90px}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 34px;text-align:center}
+.hero-kicker{font-size:12.5px;letter-spacing:.35em;color:var(--muted);text-transform:uppercase}
+.hero-title{position:relative;display:inline-block;font-family:var(--serif);font-weight:900;font-size:clamp(72px,20vw,120px);line-height:1.1;margin:10px 0 6px}
+.hero-title::after{content:"";position:absolute;left:-14%;right:-14%;top:56%;border-top:3px dashed var(--amber);opacity:.9}
+.hero-flag{position:absolute;right:-15%;top:47%;font-size:20px;transform:rotate(12deg)}
+.hero-sub{font-size:15px;color:var(--muted)}
+.hero-sub b{color:var(--ink);font-weight:500}
+.hero-note{margin-top:18px;display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--hair);border-radius:99px;padding:5px 16px}
+
+/* ---------- structure ---------- */
+section{margin-top:64px}
+.lv-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--amber);padding-bottom:10px;margin-bottom:22px}
+.lv-num{font-family:var(--serif);font-weight:900;font-size:44px;color:var(--amber);line-height:1}
+.lv-name{font-family:var(--serif);font-weight:700;font-size:24px}
+.lv-tag{margin-left:auto;font-size:12px;color:var(--muted);letter-spacing:.14em;white-space:nowrap}
+h3{font-size:18px;font-weight:700;margin:34px 0 10px}
+h3 .h3n{color:var(--amber);font-family:var(--serif);margin-right:8px}
+p{margin:12px 0}
+p.mut{color:var(--muted);font-size:14.5px}
+em{font-style:normal;color:var(--amber)}
+strong{font-weight:700}
+.ub{border-bottom:2px solid var(--amber);padding-bottom:1px}
+
+/* ---------- callouts ---------- */
+.key{background:var(--amber-dim);border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:14px 18px;margin:20px 0;font-size:16px}
+.key b{color:var(--amber)}
+.ex{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:16px 18px;margin:20px 0}
+.ex-badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;color:#10151a;background:var(--amber);border-radius:6px;padding:2px 10px;margin-bottom:8px}
+.ex p{font-size:15px;margin:8px 0}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.vs>div{background:var(--panel);border:1px solid var(--hair);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.vs .yes{border-top:3px solid var(--ok)}
+.vs .no{border-top:3px solid var(--bad)}
+.vs b{display:block;margin-bottom:4px}
+.yes b{color:var(--ok)}.no b{color:var(--bad)}
+@media(max-width:520px){.vs{grid-template-columns:1fr}}
+
+/* ---------- figures ---------- */
+.fig{background:var(--panel2);border:1px solid var(--hair);border-radius:16px;padding:14px 12px 8px;margin:20px 0}
+.fig svg{width:100%;height:auto;display:block}
+.figcap{font-size:13.5px;color:var(--muted);padding:8px 8px 6px;line-height:1.7}
+.figcap b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:14px 22px;background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:14px 18px;margin:24px 0;font-size:13.5px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:8px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none}
+.sq{width:13px;height:13px;display:inline-block;flex:none;border-radius:3px}
+.dl{width:26px;border-top:3px dashed var(--amber);display:inline-block;flex:none}
+
+/* ---------- toggle (Lv3) ---------- */
+.tg-bar{display:flex;gap:10px;margin:0 0 12px}
+.tg{flex:1;font-family:var(--sans);font-size:15px;font-weight:700;color:var(--muted);background:var(--panel);border:1px solid var(--hair);border-radius:10px;padding:12px 8px;cursor:pointer;transition:all .18s}
+.tg.on{color:#10151a;background:var(--amber);border-color:var(--amber)}
+.frame{display:none}
+.frame.on{display:block}
+
+/* ---------- faq ---------- */
+details{background:var(--panel);border:1px solid var(--hair);border-radius:12px;margin:10px 0;overflow:hidden}
+summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:15.5px;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";position:absolute;right:16px;color:var(--amber)}
+details[open] summary::after{content:"－"}
+details .a{padding:0 18px 16px;font-size:15px;color:var(--muted)}
+details .a em{color:var(--amber)}
+
+/* ---------- misc ---------- */
+.steps{counter-reset:s;margin:16px 0}
+.steps>div{position:relative;padding:12px 16px 12px 58px;background:var(--panel);border:1px solid var(--hair);border-radius:12px;margin:10px 0;font-size:15.5px}
+.steps>div::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--amber);color:#10151a;font-family:var(--serif);font-weight:900;display:flex;align-items:center;justify-content:center}
+.src{margin-top:70px;border-top:1px solid var(--hair);padding-top:18px;font-size:12.5px;color:var(--muted);line-height:2}
+.src b{color:var(--ink)}
+a{color:var(--att)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-kicker">FIFA WORLD CUP 2026 EDITION</div>
+  <div class="hero-title">越位<span class="hero-flag">🚩</span></div>
+  <div class="hero-sub">終極圖解・由 <b>BB班</b> 到 <b>博士班</b></div>
+  <div class="hero-note">收藏版 reference・以後四年一次唔使再問</div>
+</header>
+
+<!-- ================= 導讀 ================= -->
+<section>
+  <p>先講定：越位規則本身唔難，難在<strong>三個反直覺位</strong>。你「好似明咗，睇波時又唔明」，九成九係中咗以下其中一個陷阱——</p>
+  <div class="steps">
+    <div><strong>判斷時刻唔係你以為嗰刻。</strong>越位睇嘅係隊友<em>出波嗰一霎</em>，唔係接波嗰刻。電視畫面畀你睇到嘅，永遠係接波嗰刻——所以成日「望落好前」但其實冇事。</div>
+    <div><strong>企喺越位位置本身唔犯規。</strong>企咗喺前面 ≠ 越位犯規。要「參與埋」先算數。所以有時明明有人企好前，入球照計。</div>
+    <div><strong>旁證係故意遲舉旗嘅。</strong>VAR 年代嘅規定係：埋門嗰下如果越位好接近，旁證要<em>忍住唔舉旗</em>，等成個攻勢完咗先舉。唔係佢瞓覺，係規矩要佢咁做。</div>
+  </div>
+  <p class="mut">下面由淺入深六級，每級都有圖，用埋今屆世界盃嘅真實案例。圖例全書統一：</p>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--att)"></i>進攻方</span>
+    <span><i class="dot" style="background:var(--def)"></i>防守方</span>
+    <span><i class="sq" style="background:var(--def);border:2px solid #fff"></i>防守方門將</span>
+    <span><i class="dot" style="background:#fff;width:10px;height:10px"></i>皮球</span>
+    <span><i class="dl"></i>越位線</span>
+  </div>
+</section>
+
+<!-- ================= LV 1 ================= -->
+<section id="lv1">
+  <div class="lv-head">
+    <div class="lv-num">Lv.1</div>
+    <div class="lv-name">BB班・呢條例為咗乜</div>
+    <div class="lv-tag">30秒版本</div>
+  </div>
+
+  <p>越位規則存在嘅唯一目的：<strong>唔畀你「偷雞」</strong>。如果冇呢條例，最叻嘅戰術就係派個前鋒成場黐喺對方龍門度等餵波，足球會變成互射長波，冇組織冇陣式。所以定咗一條規矩：</p>
+
+  <div class="key">隊友出波嗰一刻，你同對方底線之間，<b>至少要有兩個對方球員</b>（通常＝門將＋最後一個後衛）。唔夠兩個，你就係企咗喺「越位位置」。</div>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 360" role="img" aria-label="基本越位圖：一個前鋒喺線後（冇越位），一個前鋒過咗線（越位）">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#cfd8de"/></marker>
+      </defs>
+      <!-- pitch -->
+      <rect x="20" y="20" width="600" height="320" fill="#2e7a4c"/>
+      <rect x="170" y="20" width="150" height="320" fill="#2a6f45"/>
+      <rect x="470" y="20" width="150" height="320" fill="#2a6f45"/>
+      <rect x="20" y="20" width="600" height="320" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+      <rect x="470" y="90" width="150" height="180" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
+      <rect x="566" y="140" width="54" height="80" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
+      <rect x="620" y="152" width="9" height="56" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <text x="34" y="44" fill="rgba(255,255,255,.65)" font-size="12">中線 →</text>
+      <!-- offside line at second-last defender x=430 -->
+      <line x1="430" y1="20" x2="430" y2="340" stroke="#ffb020" stroke-width="3" stroke-dasharray="9 7"/>
+      <text x="430" y="14" fill="#ffb020" font-size="12.5" font-weight="700" text-anchor="middle">越位線＝倒數第二個對手</text>
+      <!-- defenders -->
+      <circle cx="430" cy="150" r="13" fill="#ff6b6b"/>
+      <text x="430" y="180" fill="#ffb0b0" font-size="12" text-anchor="middle">最後一個後衛</text>
+      <circle cx="352" cy="262" r="13" fill="#ff6b6b"/>
+      <rect x="583" y="168" width="24" height="24" rx="5" fill="#ff6b6b" stroke="#fff" stroke-width="2"/>
+      <text x="595" y="212" fill="#ffb0b0" font-size="12" text-anchor="middle">門將</text>
+      <!-- passer + ball -->
+      <circle cx="150" cy="185" r="13" fill="#4aa3ff"/>
+      <circle cx="172" cy="185" r="6.5" fill="#fff"/>
+      <text x="150" y="216" fill="#bcd8ff" font-size="12" text-anchor="middle">出波嘅隊友</text>
+      <!-- onside attacker -->
+      <circle cx="404" cy="105" r="13" fill="#4aa3ff"/>
+      <text x="404" y="82" fill="#4cd08a" font-size="14" font-weight="800" text-anchor="middle">✓ 線後・冇越位</text>
+      <!-- offside attacker -->
+      <circle cx="492" cy="248" r="13" fill="#4aa3ff"/>
+      <text x="492" y="288" fill="#ff5d73" font-size="14" font-weight="800" text-anchor="middle">✗ 過咗線・越位位置</text>
+      <!-- pass arrows -->
+      <line x1="184" y1="178" x2="384" y2="112" stroke="#cfd8de" stroke-width="2" stroke-dasharray="4 5" marker-end="url(#arr)"/>
+      <line x1="184" y1="192" x2="472" y2="240" stroke="#cfd8de" stroke-width="2" stroke-dasharray="4 5" marker-end="url(#arr)"/>
+    </svg>
+    <div class="figcap"><b>圖 1｜</b>同一腳波，傳畀上面嗰個✓（佢同底線之間仲有後衛＋門將兩個人）；傳畀下面嗰個✗（佢同底線之間只淨返門將一個）。「偷雞位」就係咁定義。</div>
+  </div>
+
+  <p>點解係「<strong>兩個</strong>」？因為其中一個幾乎永遠係門將。所以日常睇波，你可以簡化成一句：<em>出波嗰刻，唔可以比最後一個後衛更貼近底線。</em>但記住正式寫法係「倒數第二個對手」——去到 Lv.5 你會見到門將出咗嚟執波嗰陣，呢個寫法點樣突然變得重要。</p>
+</section>
+
+<!-- ================= LV 2 ================= -->
+<section id="lv2">
+  <div class="lv-head">
+    <div class="lv-num">Lv.2</div>
+    <div class="lv-name">小學班・條線點樣畫</div>
+    <div class="lv-tag">精確定義</div>
+  </div>
+
+  <p>正式規則（國際足協《足球競賽規則》第11條）講，你處於<strong>越位位置</strong>，要同時滿足三個條件。出波嗰一刻——</p>
+  <div class="steps">
+    <div>你嘅頭、身軀或者腳，任何一部分喺<strong>對方半場</strong>（中線本身當自己半場）；</div>
+    <div>而且比<strong>個波</strong>更貼近對方底線；</div>
+    <div>而且比<strong>倒數第二個對手</strong>更貼近對方底線。</div>
+  </div>
+  <p>三個條件<em>缺一不可</em>。所以：企喺自己半場等長波——永遠冇越位；波已經喺你前面（例如隊友剷到底線回敲）——永遠冇越位。呢兩個豁免去到 Lv.4 有圖詳解。</p>
+
+  <h3><span class="h3n">2.1</span>「齊線」算唔算？</h3>
+  <p>唔算。規則寫明：同倒數第二個對手<strong>平排＝冇越位</strong>。條線係要「超前咗」先至中。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 300" role="img" aria-label="齊線等於冇越位">
+      <rect x="20" y="20" width="600" height="260" fill="#2e7a4c"/>
+      <rect x="170" y="20" width="150" height="260" fill="#2a6f45"/>
+      <rect x="470" y="20" width="150" height="260" fill="#2a6f45"/>
+      <rect x="20" y="20" width="600" height="260" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+      <rect x="620" y="122" width="9" height="56" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <line x1="430" y1="20" x2="430" y2="280" stroke="#ffb020" stroke-width="3" stroke-dasharray="9 7"/>
+      <circle cx="430" cy="120" r="13" fill="#ff6b6b"/>
+      <text x="430" y="97" fill="#ffb0b0" font-size="12" text-anchor="middle">倒數第二個對手</text>
+      <circle cx="430" cy="205" r="13" fill="#4aa3ff"/>
+      <text x="430" y="243" fill="#4cd08a" font-size="14" font-weight="800" text-anchor="middle">✓ 完全齊線＝冇越位</text>
+      <rect x="583" y="138" width="24" height="24" rx="5" fill="#ff6b6b" stroke="#fff" stroke-width="2"/>
+      <circle cx="150" cy="150" r="13" fill="#4aa3ff"/>
+      <circle cx="172" cy="150" r="6.5" fill="#fff"/>
+    </svg>
+    <div class="figcap"><b>圖 2｜</b>藍色前鋒嘅最前端啱啱好同紅色後衛嘅最後端喺同一條線——冇越位。要「凸咗出去」先至係越位位置。所以先會出現「越位一隻腳趾」呢啲判決。</div>
+  </div>
+
+  <h3><span class="h3n">2.2</span>身體邊部分計、邊部分唔計</h3>
+  <p>只計<strong>可以合法入波嘅部位</strong>：頭、身軀（包括膊頭、背脊、屁股）、大腿、小腿、腳。<strong>手同手臂唔計</strong>——雙方都係，連門將對手都唔計。手臂嘅分界線定喺<em>腋窩底</em>。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 320" role="img" aria-label="身體部位圖：手臂唔計，腋窩以下係分界">
+      <rect x="20" y="20" width="600" height="280" rx="14" fill="#1a222b"/>
+      <!-- figure: counting parts green-blue, arms grey -->
+      <g transform="translate(230,40)">
+        <!-- arms (excluded) -->
+        <path d="M62 78 L18 150 L26 156 L70 92 Z" fill="#5b6772"/>
+        <path d="M118 78 L162 150 L154 156 L110 92 Z" fill="#5b6772"/>
+        <!-- torso -->
+        <path d="M64 70 Q90 58 116 70 L112 160 Q90 170 68 160 Z" fill="#4aa3ff"/>
+        <!-- head -->
+        <circle cx="90" cy="42" r="22" fill="#4aa3ff"/>
+        <!-- legs -->
+        <path d="M72 160 L66 236 L82 236 L86 166 Z" fill="#4aa3ff"/>
+        <path d="M108 160 L114 236 L98 236 L94 166 Z" fill="#4aa3ff"/>
+        <!-- feet -->
+        <path d="M60 236 L84 236 L84 248 L54 248 Z" fill="#4aa3ff"/>
+        <path d="M96 236 L120 236 L126 248 L96 248 Z" fill="#4aa3ff"/>
+        <!-- armpit line -->
+        <line x1="-70" y1="82" x2="250" y2="82" stroke="#ffb020" stroke-width="2.5" stroke-dasharray="7 6"/>
+        <text x="-70" y="72" fill="#ffb020" font-size="13" font-weight="700">腋窩底＝手臂分界線</text>
+      </g>
+      <text x="472" y="120" fill="#4aa3ff" font-size="14" font-weight="700">■ 藍色：計</text>
+      <text x="472" y="146" fill="#9daab4" font-size="13">頭・膊・胸・背・</text>
+      <text x="472" y="168" fill="#9daab4" font-size="13">屁股・腿・腳</text>
+      <text x="472" y="212" fill="#8b97a2" font-size="14" font-weight="700">■ 灰色：唔計</text>
+      <text x="472" y="238" fill="#9daab4" font-size="13">成條手臂＋手掌</text>
+      <text x="472" y="260" fill="#9daab4" font-size="13">（雙方都一樣）</text>
+    </svg>
+    <div class="figcap"><b>圖 3｜</b>邏輯好簡單：手唔可以入波，所以手都唔可以令你越位。前鋒隻手伸到幾前都冇事；後衛隻手縮到幾後都幫你唔到。</div>
+  </div>
+
+  <h3><span class="h3n">2.3</span>咁條「線」究竟點畫？</h3>
+  <p>你問咗好多年嘅呢條問題，準確答案係——攞<strong>兩個點</strong>嚟比：</p>
+  <div class="vs">
+    <div class="no"><b>前鋒嗰邊：攞最前嘅一點</b>佢身上「計得嘅部位」入面，最貼近對方底線嗰一點——伸出嚟嘅腳趾、膝頭、探咗頭出去嘅頭殼、凸出嘅屁股。</div>
+    <div class="yes"><b>後衛嗰邊：攞最後嘅一點</b>倒數第二個對手身上「計得嘅部位」入面，最貼近<em>自己</em>底線嗰一點——通常係拖喺後面嗰隻腳踭。</div>
+  </div>
+  <p>前鋒嘅「最前點」超過後衛嘅「最後點」，就係越位位置——就算只係超前一隻腳趾。VAR 條線就係咁畫：一條線畫喺後衛個腳踭，一條線畫喺前鋒個膝頭，兩條線之間有冇空隙，一目了然。</p>
+
+  <div class="ex">
+    <div class="ex-badge">今屆真實案例 × 3</div>
+    <p><strong>屁股越位</strong>——伊朗嘅 Taremi 一個入球被 VAR 剔除：自由球開出嗰刻佢背向龍門，超前咗嘅唔係腳，係佢個<em>背脊／屁股</em>。屁股係身軀，計。</p>
+    <p><strong>腳趾越位</strong>——哥倫比亞對葡萄牙，Davinson Sánchez 補時頭鎚「絕殺」，重播顯示佢越位<em>一隻腳趾</em>，入球取消。</p>
+    <p><strong>教科書式越位</strong>——美國對波斯尼亞，Balogun 接 McKennie 傳波嗰刻，佢同底線之間只有門將一個人（唔夠兩個），入球取消。</p>
+  </div>
+</section>
+
+<!-- ================= LV 3 ================= -->
+<section id="lv3">
+  <div class="lv-head">
+    <div class="lv-num">Lv.3</div>
+    <div class="lv-name">中學班・判斷時刻</div>
+    <div class="lv-tag">核心中嘅核心</div>
+  </div>
+
+  <p>你「解極都唔明」嘅結，九成九喺呢度。規則寫明：越位判斷，喺隊友<strong>「踢波或者掂波嘅第一下接觸」嗰一霎</strong>做——之後發生嘅嘢，一律唔理。</p>
+
+  <div class="key">當隊友隻腳掂到波嗰一刻，成個畫面<b>㩒咗快門</b>。你嗰刻企邊，就係判決。之後你跑幾遠、波飛幾耐，改變唔到已經影低咗嘅嘢。</div>
+
+  <p>由呢一句推落去，三個常見疑問即刻有答案：</p>
+  <div class="steps">
+    <div><strong>出波嗰個人企邊——唔重要。</strong>佢喺自己禁區抑或對方禁區出波都好，越位睇嘅係<em>接應嗰個</em>喺快門一刻嘅位置。（出波者本人永遠唔會「自己令自己越位」。）</div>
+    <div><strong>接波嗰刻你已經跑到入禁區——唔重要。</strong>只要快門嗰刻你喺線後，之後隨便跑。呢個正正係前鋒嘅搵食技術：貼住條線，起步早一步就越位，遲一步就蝕咗個身位。</div>
+    <div><strong>波喺空中改變唔到任何嘢。</strong>成日聽到「佢喺波落地嗰刻先越位喎」——冇呢回事。飛行途中，判決已經完成。</div>
+  </div>
+
+  <h3><span class="h3n">3.1</span>親眼㩒一次快門</h3>
+  <p>下面係<strong>同一次進攻</strong>嘅兩個時間點。撳掣切換，你就明點解電視畫面成日「呃」你：</p>
+
+  <div class="tg-bar">
+    <button class="tg on" type="button" onclick="fr('fA',this)">① 出波一刻 ⏱</button>
+    <button class="tg" type="button" onclick="fr('fB',this)">② 接波一刻 📺</button>
+  </div>
+
+  <div class="fig frame on" id="fA">
+    <svg viewBox="0 0 640 340" role="img" aria-label="出波一刻：前鋒喺越位線後面，冇越位">
+      <rect x="20" y="20" width="600" height="300" fill="#2e7a4c"/>
+      <rect x="170" y="20" width="150" height="300" fill="#2a6f45"/>
+      <rect x="470" y="20" width="150" height="300" fill="#2a6f45"/>
+      <rect x="20" y="20" width="600" height="300" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+      <rect x="470" y="80" width="150" height="180" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
+      <rect x="620" y="142" width="9" height="56" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <line x1="420" y1="20" x2="420" y2="320" stroke="#ffb020" stroke-width="3" stroke-dasharray="9 7"/>
+      <circle cx="420" cy="150" r="13" fill="#ff6b6b"/>
+      <circle cx="340" cy="258" r="13" fill="#ff6b6b"/>
+      <rect x="583" y="158" width="24" height="24" rx="5" fill="#ff6b6b" stroke="#fff" stroke-width="2"/>
+      <circle cx="140" cy="200" r="13" fill="#4aa3ff"/>
+      <circle cx="163" cy="200" r="6.5" fill="#fff"/>
+      <text x="140" y="232" fill="#bcd8ff" font-size="12" text-anchor="middle">出波！</text>
+      <circle cx="402" cy="238" r="13" fill="#4aa3ff"/>
+      <text x="402" y="272" fill="#4cd08a" font-size="14" font-weight="800" text-anchor="middle">✓ 快門一刻：線後</text>
+      <text x="320" y="52" fill="#ffb020" font-size="16" font-weight="800" text-anchor="middle">⏱ 判斷就喺呢一霎完成・鎖定</text>
+    </svg>
+    <div class="figcap"><b>圖 4A｜出波一刻。</b>隊友隻腳掂波嗰霎，前鋒仲喺越位線後面——判決落實：<b>冇越位</b>。呢一刻之後，佢做乜都得。</div>
+  </div>
+
+  <div class="fig frame" id="fB">
+    <svg viewBox="0 0 640 340" role="img" aria-label="接波一刻：前鋒已經遠遠拋離後衛，但判斷已經喺出波時完成">
+      <rect x="20" y="20" width="600" height="300" fill="#2e7a4c"/>
+      <rect x="170" y="20" width="150" height="300" fill="#2a6f45"/>
+      <rect x="470" y="20" width="150" height="300" fill="#2a6f45"/>
+      <rect x="20" y="20" width="600" height="300" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+      <rect x="470" y="80" width="150" height="180" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
+      <rect x="620" y="142" width="9" height="56" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <line x1="420" y1="20" x2="420" y2="320" stroke="#ffb020" stroke-width="3" stroke-dasharray="9 7" opacity=".55"/>
+      <circle cx="424" cy="152" r="13" fill="#ff6b6b"/>
+      <circle cx="352" cy="256" r="13" fill="#ff6b6b"/>
+      <rect x="583" y="158" width="24" height="24" rx="5" fill="#ff6b6b" stroke="#fff" stroke-width="2"/>
+      <circle cx="140" cy="200" r="13" fill="#4aa3ff" opacity=".5"/>
+      <circle cx="402" cy="238" r="13" fill="none" stroke="#4aa3ff" stroke-width="2.5" stroke-dasharray="4 4"/>
+      <text x="402" y="272" fill="#8fb8e8" font-size="12" text-anchor="middle">出波嗰刻佢喺度</text>
+      <line x1="418" y1="236" x2="484" y2="230" stroke="#4aa3ff" stroke-width="2" stroke-dasharray="3 5" marker-end="url(#arr)"/>
+      <circle cx="504" cy="228" r="13" fill="#4aa3ff"/>
+      <circle cx="528" cy="228" r="6.5" fill="#fff"/>
+      <text x="504" y="196" fill="#4cd08a" font-size="14" font-weight="800" text-anchor="middle">✓ 照樣冇越位</text>
+      <text x="320" y="52" fill="#e9edf0" font-size="15" font-weight="700" text-anchor="middle">📺 電視畀你睇嘅就係呢一刻——望落「勁越位」</text>
+    </svg>
+    <div class="figcap"><b>圖 4B｜接波一刻。</b>而家佢遠遠拋離晒成條防線——但快門早就㩒咗。你睇波覺得「吓？咁都唔越位？」嗰啲時刻，就係咁嚟。<b>睇越位，唔好望接波人，要望出波嗰一吓。</b></div>
+  </div>
+
+  <h3><span class="h3n">3.2</span>點解旁證好似「瞓咗覺」——延遲舉旗</h3>
+  <p>另一個令你懷疑人生嘅位：明明睇落越位，旁證企喺度郁都唔郁，等入咗波先嚟計數。呢個唔係漏判，係 <strong>VAR 年代嘅正式程序</strong>：</p>
+  <div class="vs">
+    <div class="no"><b>如果即刻舉旗，但判錯咗</b>球員聽到雞聲會停腳，成個攻勢死咗——VAR 冇辦法幫你「翻叮」一個已經停止嘅進攻。錯咗就係永久損失。</div>
+    <div class="yes"><b>如果壓住支旗，畀佢打完先</b>入咗波咪由 VAR 覆核，越位就取消，冇越位就有效——兩邊都補救到。所以埋門嘅緊湊時刻，旁證被要求<em>忍住唔舉</em>，等攻勢完結先表態。</div>
+  </div>
+  <p class="mut">所以「等你入咗先吹」係制度設計，唔係球證恰你隊波。</p>
+
+  <div class="ex">
+    <div class="ex-badge">今屆真實案例</div>
+    <p><strong>人眼舉錯旗，快門救返個入球</strong>——美國對澳洲，Freeman 入波被旁證舉旗越位。自動覆核發現：Dest 出波嗰一霎，佢同底線之間其實有<em>兩個</em>防守球員企緊。旗舉錯咗，入球改判有效。連職業旁證都會畀「接波一刻嘅畫面」呃到——所以你覺得難，好正常。</p>
+  </div>
+</section>
+
+<!-- ================= LV 4 ================= -->
+<section id="lv4">
+  <div class="lv-head">
+    <div class="lv-num">Lv.4</div>
+    <div class="lv-name">大學班・位置唔係罪</div>
+    <div class="lv-tag">幾時吹・幾時唔吹</div>
+  </div>
+
+  <p>去到呢級，糾正一個講法：頭先講嘅全部只係「越位<strong>位置</strong>」。企咗喺越位位置<em>本身唔犯規</em>——要「參與埋」先變成犯規。參與有三種：</p>
+
+  <div class="steps">
+    <div><strong>掂波。</strong>隊友傳嚟嘅波你去掂——最直接嗰種，冇得拗。</div>
+    <div><strong>干擾對手。</strong>波唔一定掂：遮住對手（尤其門將）視線、同對手搶波、喺波附近做出明顯搶波動作影響到對手、或者任何明顯影響對手處理波嘅動作。</div>
+    <div><strong>執死雞（獲利）。</strong>波彈中門柱、楣、球證，或者彈中對手、被對手<em>撲救</em>擋出——你企喺越位位置去執呢啖二手波，照吹。</div>
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 320" role="img" aria-label="被動越位：隊友遠射，越位位置嘅前鋒冇參與，入球有效">
+      <rect x="20" y="20" width="600" height="280" fill="#2e7a4c"/>
+      <rect x="170" y="20" width="150" height="280" fill="#2a6f45"/>
+      <rect x="470" y="20" width="150" height="280" fill="#2a6f45"/>
+      <rect x="20" y="20" width="600" height="280" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+      <rect x="470" y="70" width="150" height="180" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
+      <rect x="620" y="132" width="9" height="56" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <line x1="455" y1="20" x2="455" y2="300" stroke="#ffb020" stroke-width="3" stroke-dasharray="9 7"/>
+      <circle cx="455" cy="140" r="13" fill="#ff6b6b"/>
+      <circle cx="428" cy="248" r="13" fill="#ff6b6b"/>
+      <rect x="586" y="148" width="24" height="24" rx="5" fill="#ff6b6b" stroke="#fff" stroke-width="2"/>
+      <circle cx="300" cy="180" r="13" fill="#4aa3ff"/>
+      <circle cx="322" cy="180" r="6.5" fill="#fff"/>
+      <text x="300" y="212" fill="#bcd8ff" font-size="12" text-anchor="middle">遠射！</text>
+      <line x1="332" y1="178" x2="606" y2="166" stroke="#fff" stroke-width="2.5" marker-end="url(#arr)"/>
+      <circle cx="548" cy="66" r="13" fill="#4aa3ff"/>
+      <text x="548" y="43" fill="#4cd08a" font-size="14" font-weight="800" text-anchor="middle">✓ 企喺越位位置，但——</text>
+      <text x="548" y="98" fill="#cfd8de" font-size="12" text-anchor="middle">冇掂波・冇遮視線・冇搶波</text>
+      <text x="320" y="292" fill="#4cd08a" font-size="15" font-weight="800" text-anchor="middle">入球有效——佢由頭到尾冇「參與」</text>
+    </svg>
+    <div class="figcap"><b>圖 5｜被動越位。</b>射門線同企位相差成個龍門闊，門將睇得清清楚楚——嗰個「越位」嘅隊友只係景點，唔係參與者。呢啲時候有人喺越位位置，入球照計。</div>
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 320" role="img" aria-label="執死雞：門將撲救反彈，越位位置嘅前鋒補射，照吹越位">
+      <rect x="20" y="20" width="600" height="280" fill="#2e7a4c"/>
+      <rect x="170" y="20" width="150" height="280" fill="#2a6f45"/>
+      <rect x="470" y="20" width="150" height="280" fill="#2a6f45"/>
+      <rect x="20" y="20" width="600" height="280" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+      <rect x="470" y="70" width="150" height="180" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
+      <rect x="620" y="132" width="9" height="56" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <line x1="450" y1="20" x2="450" y2="300" stroke="#ffb020" stroke-width="3" stroke-dasharray="9 7"/>
+      <circle cx="450" cy="140" r="13" fill="#ff6b6b"/>
+      <circle cx="418" cy="252" r="13" fill="#ff6b6b"/>
+      <rect x="586" y="150" width="24" height="24" rx="5" fill="#ff6b6b" stroke="#fff" stroke-width="2"/>
+      <circle cx="280" cy="182" r="13" fill="#4aa3ff"/>
+      <circle cx="302" cy="182" r="6.5" fill="#fff"/>
+      <text x="280" y="214" fill="#bcd8ff" font-size="12" text-anchor="middle">起腳嗰刻⏱</text>
+      <line x1="312" y1="180" x2="576" y2="164" stroke="#fff" stroke-width="2.5" marker-end="url(#arr)"/>
+      <text x="560" y="200" fill="#cfd8de" font-size="12" text-anchor="middle">門將撲出</text>
+      <line x1="580" y1="152" x2="524" y2="146" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+      <circle cx="502" cy="144" r="13" fill="#4aa3ff"/>
+      <text x="502" y="116" fill="#ff5d73" font-size="14" font-weight="800" text-anchor="middle">✗ 執死雞照吹</text>
+      <text x="320" y="292" fill="#ff5d73" font-size="15" font-weight="800" text-anchor="middle">起腳嗰刻佢已經越位——反彈波唔會洗底</text>
+    </svg>
+    <div class="figcap"><b>圖 6｜獲利型越位。</b>快門㩒喺<b>隊友起腳嗰刻</b>——嗰刻佢過咗線。波彈柱又好、門將撲出嚟又好，都係「同一個攻勢」嘅延續，佢一執波就坐實犯規。</div>
+  </div>
+
+  <h3><span class="h3n">4.1</span>三大豁免＋兩條免死金牌</h3>
+  <p>三種死球，<strong>直接接應</strong>永遠冇越位：<em>龍門球、角球、界外球</em>。（留意：<strong>自由球冇豁免</strong>——Lv.2 嗰單 Taremi 屁股越位，正正就係自由球。）死球開出、有人掂過之後嘅「第二波」，就照計返。</p>
+  <p>再加兩條天生免死金牌，嚟自 Lv.2 嘅三條件：</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 330" role="img" aria-label="回敲永冇越位：波比接應者更貼近底線">
+      <rect x="20" y="20" width="600" height="290" fill="#2e7a4c"/>
+      <rect x="170" y="20" width="150" height="290" fill="#2a6f45"/>
+      <rect x="470" y="20" width="150" height="290" fill="#2a6f45"/>
+      <rect x="20" y="20" width="600" height="290" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+      <rect x="470" y="75" width="150" height="180" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
+      <rect x="620" y="137" width="9" height="56" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <line x1="468" y1="20" x2="468" y2="310" stroke="#ffb020" stroke-width="3" stroke-dasharray="9 7"/>
+      <circle cx="468" cy="130" r="13" fill="#ff6b6b"/>
+      <circle cx="452" cy="240" r="13" fill="#ff6b6b"/>
+      <rect x="586" y="152" width="24" height="24" rx="5" fill="#ff6b6b" stroke="#fff" stroke-width="2"/>
+      <circle cx="585" cy="292" r="13" fill="#4aa3ff"/>
+      <circle cx="604" cy="284" r="6.5" fill="#fff"/>
+      <text x="560" y="322" fill="#bcd8ff" font-size="12" text-anchor="middle">剷到底線・回敲</text>
+      <line x1="596" y1="272" x2="524" y2="212" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+      <circle cx="510" cy="198" r="13" fill="#4aa3ff"/>
+      <text x="510" y="168" fill="#4cd08a" font-size="14" font-weight="800" text-anchor="middle">✓ 過晒條線都冇事</text>
+      <text x="320" y="52" fill="#e9edf0" font-size="14" font-weight="700" text-anchor="middle">個波比佢更貼近底線 → 三條件死咗一條 → 冇越位</text>
+    </svg>
+    <div class="figcap"><b>圖 7｜免死金牌之一：波喺你前面。</b>「比個波更貼近底線」呢個條件唔成立，就永遠冇越位——所以剷底回敲係足球最致命嘅套路，接應嗰個成個禁區任佢企。</div>
+  </div>
+
+  <div class="key">免死金牌之二：<b>自己半場。</b>快門嗰刻，你「計得嘅部位」冇任何一 part 過咗中線（踩住條線都仲算自己半場）——就算對面成條防線壓晒上嚟，你都唔會越位。反擊長波食糊，靠嘅就係呢條。</div>
+
+  <div class="ex">
+    <div class="ex-badge">今屆真實案例 × 2・一有效一取消</div>
+    <p><strong>✓ 企咗越位位但冇參與</strong>——美國 Freeman 入波嗰陣，隊友 Balogun 企咗喺越位位置。判斷標準：佢有冇遮住門將視線？有冇令門將難以判斷佢會唔會插上？有冇實質干擾門將工作？三樣都冇——入球有效。</p>
+    <p><strong>✗ 企咗越位位而且參與咗</strong>——伊朗對埃及，補時93分鐘 Khalilzadeh 混戰入波、全場癲晒。VAR 覆核：之前隊友撞射嗰一霎，有兩個伊朗球員已經過咗倒數第二個防守球員；佢哋跟住加入混戰、影響埃及後衛解圍——由「企喺度」變咗「參與」，入球取消，伊朗贏唔成。</p>
+  </div>
+</section>
+
+<!-- ================= LV 5 ================= -->
+<section id="lv5">
+  <div class="lv-head">
+    <div class="lv-num">Lv.5</div>
+    <div class="lv-name">博士班・洗底同幽靈觸波</div>
+    <div class="lv-tag">最刁鑽嘅位</div>
+  </div>
+
+  <h3><span class="h3n">5.1</span>對手掂波：洗底定唔洗底？</h3>
+  <p>成條規則最深嘅一級。核心問題：波去緊越位球員嗰度，中途<strong>對手掂咗一下</strong>——越位仲計唔計？答案分兩種：</p>
+  <div class="vs">
+    <div class="yes"><b>對手「主動控球」→ 洗底 ✓</b>後衛係有意識咁去處理個波（截傳、解圍、回傳）——快門重㩒，之前企喺越位位嘅人即刻洗白，執到都冇事。控唔控得好唔重要，重點係佢<em>主動去玩個波</em>。</div>
+    <div class="no"><b>反彈／撲救 → 唔洗底 ✗</b>波撞到佢身上彈出嚟、伸腳反應一擋、門將撲救——呢啲唔算主動控球。快門維持喺隊友出波嗰刻，越位照吹。</div>
+  </div>
+  <p>咁點分「主動」定「反應」？國際足協畀咗五個參考位——嗰個後衛：波飛咗一段距離、佢睇得清楚？波唔係好快？方向冇突然變？佢有時間協調身體？係地波（比空中波易處理）？愈多個「係」，愈似主動控球。再加一條鐵律：<strong>撲救</strong>——阻止個波入門或者埋門嗰下——無論幾主動都<em>唔洗底</em>。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 470" role="img" aria-label="對比圖：主動控球會重置越位，反彈撲救唔會">
+      <rect x="20" y="20" width="600" height="200" fill="#2e7a4c"/>
+      <rect x="20" y="20" width="600" height="200" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+      <rect x="620" y="90" width="9" height="56" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <line x1="455" y1="20" x2="455" y2="220" stroke="#ffb020" stroke-width="3" stroke-dasharray="9 7"/>
+      <circle cx="455" cy="55" r="11" fill="#ff6b6b"/>
+      <rect x="586" y="106" width="22" height="22" rx="5" fill="#ff6b6b" stroke="#fff" stroke-width="2"/>
+      <circle cx="75" cy="120" r="12" fill="#4aa3ff"/>
+      <circle cx="96" cy="120" r="6" fill="#fff"/>
+      <line x1="106" y1="119" x2="346" y2="114" stroke="#fff" stroke-width="2.5" marker-end="url(#arr)"/>
+      <circle cx="370" cy="112" r="12" fill="#ff6b6b"/>
+      <text x="370" y="88" fill="#ffd0d0" font-size="12" text-anchor="middle">睇住個波・有時間・截傳失誤</text>
+      <line x1="384" y1="110" x2="496" y2="106" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+      <circle cx="516" cy="104" r="12" fill="#4aa3ff"/>
+      <text x="516" y="136" fill="#4cd08a" font-size="14" font-weight="800" text-anchor="middle">✓ 洗咗底・唔越位</text>
+      <text x="320" y="205" fill="#4cd08a" font-size="14" font-weight="800" text-anchor="middle">A｜對手主動控球（雖然控壞咗）→ 快門重㩒</text>
+
+      <rect x="20" y="250" width="600" height="200" fill="#2e7a4c"/>
+      <rect x="20" y="250" width="600" height="200" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+      <rect x="620" y="320" width="9" height="56" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <line x1="455" y1="250" x2="455" y2="450" stroke="#ffb020" stroke-width="3" stroke-dasharray="9 7"/>
+      <circle cx="455" cy="285" r="11" fill="#ff6b6b"/>
+      <rect x="586" y="336" width="22" height="22" rx="5" fill="#ff6b6b" stroke="#fff" stroke-width="2"/>
+      <circle cx="75" cy="350" r="12" fill="#4aa3ff"/>
+      <circle cx="96" cy="350" r="6" fill="#fff"/>
+      <line x1="106" y1="349" x2="346" y2="344" stroke="#fff" stroke-width="2.5" marker-end="url(#arr)"/>
+      <circle cx="370" cy="342" r="12" fill="#ff6b6b"/>
+      <text x="370" y="318" fill="#ffd0d0" font-size="12" text-anchor="middle">伸腳反應一擋・波彈出</text>
+      <line x1="384" y1="340" x2="496" y2="336" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+      <circle cx="516" cy="334" r="12" fill="#4aa3ff"/>
+      <text x="516" y="366" fill="#ff5d73" font-size="14" font-weight="800" text-anchor="middle">✗ 照越位</text>
+      <text x="320" y="435" fill="#ff5d73" font-size="14" font-weight="800" text-anchor="middle">B｜反彈／擋波／撲救 → 快門維持喺出波嗰刻</text>
+    </svg>
+    <div class="figcap"><b>圖 8｜洗底 vs 唔洗底。</b>兩幅圖前鋒企嘅位一模一樣（出波嗰刻都過咗線）——分別淨係喺中間嗰個後衛<b>點樣</b>掂個波。呢條就係全條例最需要人腦判斷嘅位。</div>
+  </div>
+
+  <h3><span class="h3n">5.2</span>今屆最戲劇性一單：晶片捉幽靈</h3>
+  <div class="ex">
+    <div class="ex-badge">葡萄牙 對 克羅地亞・補時奇案</div>
+    <p>補時，克羅地亞入咗一球「追平波」，場上判有效。跟住 VAR 逐格拆：</p>
+    <div class="steps">
+      <div>Perišić 傳中入禁區；</div>
+      <div>波途中彈咗一下葡萄牙後衛 Veiga——<strong>意外反彈，唔洗底</strong>（5.1 嘅 B 情況）；</div>
+      <div>再<em>極輕微</em>咁掃過克羅地亞 Matanović——慢鏡都睇唔出有冇掂；</div>
+      <div>Pasalić 接應一敲，Gvardiol 剷入。</div>
+    </div>
+    <p>關鍵喺第3步：如果 Matanović <strong>冇</strong>掂到，快門就㩒喺更早嗰下傳送，Pasalić 冇越位、入球有效；如果佢<strong>有</strong>掂——嗰下就係新快門，而嗰一霎 Pasalić 企咗喺越位位置。</p>
+    <p>波內晶片一錘定音：Matanović 嗰下「幽靈觸波」有數據紀錄（電視見到嘅「心跳圖」跳咗一下），FIFA 賽後仲出埋官方聲明確認。入球取消，克羅地亞出局，摩迪就咁講完佢最後一屆世界盃。一單案例集齊：判斷時刻、隊友觸波＝新快門、意外反彈唔洗底、晶片科技——你讀到呢度，已經有能力自己拆呢單案。</p>
+  </div>
+
+  <h3><span class="h3n">5.3</span>門將唔喺屋企點算？</h3>
+  <p>返去 Lv.1 埋嘅伏線：規則寫「倒數第二個<strong>對手</strong>」，而唔係「最後一個後衛」——因為門將唔一定係最後嗰個。門將一出咗嚟，最後兩個對手可能係兩個後衛：</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 330" role="img" aria-label="門將出咗嚟：越位線由兩個後衛入面較前嗰個決定">
+      <rect x="20" y="20" width="600" height="290" fill="#2e7a4c"/>
+      <rect x="170" y="20" width="150" height="290" fill="#2a6f45"/>
+      <rect x="470" y="20" width="150" height="290" fill="#2a6f45"/>
+      <rect x="20" y="20" width="600" height="290" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+      <rect x="620" y="137" width="9" height="56" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <line x1="450" y1="20" x2="450" y2="310" stroke="#ffb020" stroke-width="3" stroke-dasharray="9 7"/>
+      <rect x="273" y="83" width="24" height="24" rx="5" fill="#ff6b6b" stroke="#fff" stroke-width="2"/>
+      <text x="285" y="65" fill="#ffd0d0" font-size="12" text-anchor="middle">門將出咗嚟回唔切</text>
+      <circle cx="450" cy="195" r="13" fill="#ff6b6b"/>
+      <text x="450" y="228" fill="#ffb020" font-size="12" font-weight="700" text-anchor="middle">倒數第二個對手→佢定線</text>
+      <circle cx="490" cy="272" r="13" fill="#ff6b6b"/>
+      <text x="490" y="303" fill="#ffd0d0" font-size="12" text-anchor="middle">最後一個對手（後衛！）</text>
+      <circle cx="150" cy="180" r="13" fill="#4aa3ff"/>
+      <circle cx="172" cy="180" r="6.5" fill="#fff"/>
+      <line x1="184" y1="176" x2="446" y2="154" stroke="#cfd8de" stroke-width="2" stroke-dasharray="4 5" marker-end="url(#arr)"/>
+      <circle cx="466" cy="150" r="13" fill="#4aa3ff"/>
+      <text x="466" y="122" fill="#ff5d73" font-size="14" font-weight="800" text-anchor="middle">✗ 越位位置</text>
+    </svg>
+    <div class="figcap"><b>圖 9｜好多人中伏嘅位。</b>藍色前鋒諗住「我前面明明仲有個後衛喎」——但要嘅係<b>兩個</b>對手。門將上晒去，最後兩個對手變咗兩個後衛，條線由較前嗰個畫，佢一過就越位。</div>
+  </div>
+
+  <h3><span class="h3n">5.4</span>中線上嘅最後一粒細節</h3>
+  <p>「自己半場」都係逐個部位計，同一套規則用到落尾：中線本身屬於自己半場，<strong>踩住條線＝安全</strong>；但探咗個頭或者半個身位過咗界，而其餘條件又齊——照樣係越位位置。反擊起跑嗰啲貼線鏡頭，VAR 睇嘅就係呢啲。</p>
+</section>
+
+<!-- ================= LV 6 ================= -->
+<section id="lv6">
+  <div class="lv-head">
+    <div class="lv-num">Lv.6</div>
+    <div class="lv-name">黑科技班・條線邊個畫</div>
+    <div class="lv-tag">2026 SAOT</div>
+  </div>
+
+  <p>今屆用嘅系統全名「半自動越位技術」。成套嘢其實就係將 Lv.3 嗰個「快門」變成真——每個判決要兩樣 input：</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 260" role="img" aria-label="半自動越位技術示意：波內晶片提供時刻，鏡頭追蹤提供位置，自動畫線">
+      <rect x="20" y="20" width="600" height="220" rx="14" fill="#1a222b"/>
+      <circle cx="110" cy="105" r="40" fill="#eef2f5"/>
+      <rect x="98" y="93" width="24" height="24" rx="6" fill="#ffb020"/>
+      <path d="M158 78 a54 54 0 0 1 0 54" fill="none" stroke="#ffb020" stroke-width="3" stroke-linecap="round"/>
+      <path d="M170 66 a70 70 0 0 1 0 78" fill="none" stroke="#ffb020" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+      <text x="110" y="180" fill="#e9edf0" font-size="13" font-weight="700" text-anchor="middle">幾時：波心晶片</text>
+      <text x="110" y="202" fill="#9daab4" font-size="12" text-anchor="middle">每秒取樣 500 次</text>
+      <line x1="196" y1="105" x2="232" y2="105" stroke="#5b6772" stroke-width="2.5" marker-end="url(#arr)"/>
+      <path d="M292 40 l14 10 -14 10 z" fill="#9daab4"/>
+      <path d="M318 34 l14 10 -14 10 z" fill="#9daab4"/>
+      <path d="M344 40 l14 10 -14 10 z" fill="#9daab4"/>
+      <g stroke="#4aa3ff" stroke-width="2" fill="#4aa3ff">
+        <circle cx="322" cy="92" r="6"/>
+        <line x1="322" y1="98" x2="322" y2="128"/>
+        <line x1="322" y1="106" x2="298" y2="122"/><circle cx="298" cy="122" r="4.5"/>
+        <line x1="322" y1="106" x2="346" y2="122"/><circle cx="346" cy="122" r="4.5"/>
+        <line x1="322" y1="128" x2="306" y2="162"/><circle cx="306" cy="162" r="4.5"/>
+        <line x1="322" y1="128" x2="338" y2="162"/><circle cx="338" cy="162" r="4.5"/>
+        <line x1="306" y1="162" x2="304" y2="194"/><circle cx="304" cy="194" r="4.5"/>
+        <line x1="338" y1="162" x2="340" y2="194"/><circle cx="340" cy="194" r="4.5"/>
+      </g>
+      <text x="322" y="226" fill="#e9edf0" font-size="13" font-weight="700" text-anchor="middle">喺邊：29 個骨骼點 × 每秒 50 次</text>
+      <line x1="408" y1="105" x2="444" y2="105" stroke="#5b6772" stroke-width="2.5" marker-end="url(#arr)"/>
+      <line x1="516" y1="52" x2="516" y2="200" stroke="#ffb020" stroke-width="3"/>
+      <line x1="548" y1="52" x2="548" y2="200" stroke="#4aa3ff" stroke-width="3" stroke-dasharray="6 5"/>
+      <path d="M516 44 h32" stroke="#e9edf0" stroke-width="2"/>
+      <text x="532" y="34" fill="#e9edf0" font-size="12" font-weight="700" text-anchor="middle">10cm</text>
+      <text x="532" y="226" fill="#e9edf0" font-size="13" font-weight="700" text-anchor="middle">自動畫線・自動警報</text>
+    </svg>
+    <div class="figcap"><b>圖 10｜快門變成真。</b>「幾時」＋「喺邊」夾埋，條線機器自己畫。</div>
+  </div>
+
+  <div class="steps">
+    <div><strong>「幾時」——Adidas Trionda 波心嘅 IMU 感應器</strong>，每秒取樣 500 次。邊個掂波、幾時掂，毫秒級紀錄——電視「心跳圖」跳嗰下就係佢。順帶一提，呢個係史上第一個<em>要叉電</em>嘅世界盃用波。</div>
+    <div><strong>「喺邊」——開賽前 48 隊 1,248 個球員全部做過全身 scan</strong>；比賽時每個球場 10–14 部專用鏡頭，每秒 50 次追蹤每人 29 個骨骼點，砌成 3D avatar。你喺電視同大屏幕見到嗰啲解釋公仔，就係呢啲 avatar。</div>
+    <div><strong>警報門檻今屆收緊到 10cm</strong>（上屆係 50cm）：過線夠清楚嘅，聲音警報直接入旁證耳機；貼線嗰啲交 VAR 人手覆核。另外每個入球都<em>自動</em>查一次越位，唔使邊個投訴。</div>
+  </div>
+
+  <div class="key">點解叫「<b>半</b>自動」？因為機器淨係答到「佢企咗喺邊」（事實題）；「佢有冇參與」——Lv.4 成級嘢——仍然係人判（判斷題）。位置畀機器，故仔畀人。</div>
+</section>
+
+<!-- ================= 速查 ================= -->
+<section id="cheat">
+  <div class="lv-head">
+    <div class="lv-num">⚡</div>
+    <div class="lv-name">睇波實戰・三步速查</div>
+    <div class="lv-tag">下次開波前掃一眼</div>
+  </div>
+  <div class="steps">
+    <div><strong>FREEZE。</strong>隊友掂波嗰一霎，腦入面㩒快門——唔好望接波嗰個人。</div>
+    <div><strong>三個「前」。</strong>快門嗰刻，佢（計得嘅部位）係咪同時喺：對方半場＋個波前面＋倒數第二個對手前面？三個都中＝越位<em>位置</em>。</div>
+    <div><strong>有冇參與。</strong>之後佢有冇掂波／阻人／執死雞？有＝越位<em>犯規</em>，對方喺犯規地點開間接自由球。</div>
+  </div>
+  <div class="key">一句心法：<b>睇越位，唔好望接波嘅人，望出波嗰一吓。</b>學識咗呢句，你已經贏咗酒吧入面一半人。</div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="lv-head">
+    <div class="lv-num">？</div>
+    <div class="lv-name">睇波常見疑問</div>
+    <div class="lv-tag">貼住呢版嗌交用</div>
+  </div>
+
+  <details><summary>「佢接波嗰陣成條街咁前，點解唔越位？」</summary><div class="a">判斷喺<em>出波一刻</em>。嗰刻佢喺線後，之後跑幾遠都合法——貼住條線等隊友起腳先起步，正正係頂級前鋒嘅走位藝術。（→ Lv.3）</div></details>
+
+  <details><summary>「明明越位，點解旁證唔即刻舉旗？」</summary><div class="a">延遲舉旗程序：埋門時刻壓住支旗，等攻勢完結先表態——舉錯咗個攻勢救唔返，壓住等 VAR 就兩邊都補救到。係制度，唔係瞓覺。（→ Lv.3.2）</div></details>
+
+  <details><summary>「派個人成場黐喺對方龍門度得唔得？」</summary><div class="a">企喺越位位置唔犯規，所以「得」——但隊友一傳畀佢、佢一阻到人就中招，等於成場自廢武功。所以冇球隊咁做，呢個亦係越位規則存在嘅意義。（→ Lv.4）</div></details>
+
+  <details><summary>「對方後衛回傳失誤，我方前鋒截到食單刀——越位？」</summary><div class="a">睇後衛嗰下係咪<em>主動控球</em>：係（睇住個波、有時間、有意識咁處理）＝洗底＝唔越位；只係反應擋波或者撲救＝唔洗底＝照吹。（→ Lv.5.1）</div></details>
+
+  <details><summary>「角球直接傳畀企喺門前嘅隊友，唔使計？」</summary><div class="a">角球、龍門球、界外球<em>直接</em>接應——冇越位。但注意自由球冇豁免（Taremi 嗰單就係自由球），而且死球開出有人掂過之後嘅第二波，照計返。（→ Lv.4.1）</div></details>
+
+  <details><summary>「越位判咗，罰乜？會唔會有牌？」</summary><div class="a">犯規地點開<em>間接自由球</em>畀對方，冇牌——除非同一下夾埋其他犯規（例如阻人嗰下推咗人）。</div></details>
+
+  <details><summary>「門將出咗嚟，前鋒面對半空門，仲會越位？」</summary><div class="a">會。規則要嘅係「倒數第二個<em>對手</em>」——門將上咗去，最後兩個對手可能係兩個後衛，條線由較前嗰個畫。（→ Lv.5.3）</div></details>
+
+  <details><summary>「隊友頭鎚 flick-on 掂一掂，都算新一次判斷？」</summary><div class="a">算。任何一下隊友觸波都係新快門——今屆 Matanović 嗰下連慢鏡都睇唔清嘅「幽靈觸波」，靠波內晶片先捉到，直接改寫成單案。（→ Lv.5.2）</div></details>
+</section>
+
+<div class="src"><b>資料來源</b>（2026年7月覆核）：規則文本依據 IFAB《足球競賽規則》第11條。今屆案例按賽後報道整理：ESPN「World Cup VAR Review」系列（Taremi 判決、Freeman／Balogun 分析、FIFA 對葡克戰官方聲明）；Al Jazeera 分組賽爭議回顧（Khalilzadeh、Sánchez）；CNN 及 The Daily Star 專題（Trionda 晶片、伊朗案例）；Yahoo Sports 規則解說（Balogun 對波斯尼亞、Freeman 對澳洲）；JudgeMate 2026 科技指南（SAOT 規格與覆核流程）。細節如與官方紀錄有出入，以 FIFA 為準。<br><br>整理日期：2026年7月9日・收藏版・下次派上用場：2030年世界盃 ⚽</div>
+
+</div>
+<script>
+function fr(id,btn){
+  var fs=document.querySelectorAll('.frame');
+  for(var i=0;i<fs.length;i++){fs[i].classList.toggle('on',fs[i].id===id);}
+  var bs=document.querySelectorAll('.tg');
+  for(var j=0;j<bs.length;j++){bs[j].classList.toggle('on',bs[j]===btn);}
+}
+</script>
+</body>
+</html>
